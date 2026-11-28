@@ -35,13 +35,25 @@ An abstraction or dependency must justify its maintenance cost. Do not add frame
 | **Plan** | How will we achieve the objective, check the result, and resume the work? | In a temporary [active plan](../plans/README.md) when sequencing or handoff warrants one. |
 | **Specification** | What behavior should a user, caller, or maintainer be able to rely on? | In the owning app's or package's `docs/specs/`, or in root `docs/specs/` for shared behavior. Use `SPEC.md` as the entry point. |
 | **Architecture** | What owns each responsibility, where are the boundaries, and why do they matter? | In [repository architecture](architecture.md) for shared structure and in the owning app or package for local boundaries. |
-| **README** | What does the project contain, how can someone run or use it, and what is published? | In the root [README](../README.md), with detailed behavior and API contracts kept in the owning specs. |
+| **README** | What does the project contain, how can someone run or use it, and what is published? | The root [README](../README.md) introduces the workspace. Every reusable library under `packages/` has its own README with a short usage guide; apps have their own README with run and user instructions. Keep detailed behavior and API contracts in the owning specs. |
 
 When a change affects the project's overview, review the root README. This
 includes adding, removing or renaming an app or package; changing workspace
 commands or published apps; and introducing or changing a reusable library's
 user-facing purpose or usage. Update affected sections and remove stale
 references so the README reflects the current workspace.
+
+When adding a library under `packages/`, add its README in the same change.
+Use [Diátaxis](https://diataxis.fr/) to separate a first-use example, task
+guidance, API facts and explanation where each helps; a README does not need
+all four kinds of content. Use the [ISO 24495-1 plain-language principles](https://www.iso.org/standard/78907.html)
+to help readers find, understand and use the information: choose clear,
+task-focused headings, familiar words, short paragraphs and examples with
+their prerequisites and purpose nearby. Link to the specs for complete
+behavior and API contracts instead of repeating them. The command
+`npm run check:repo-conventions` checks for a package README, a TypeScript
+example and a spec link. Review its organization and clarity with the intended
+reader; those qualities cannot be established by a file-presence check.
 
 ### Objectives and verification
 

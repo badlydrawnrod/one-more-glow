@@ -5,6 +5,34 @@ const readme = await readFile("README.md", "utf8");
 const skillsIndex = await readFile("docs/skills.md", "utf8");
 const errors = [];
 
+for (const entry of await readdir("packages", { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  try {
+    await readFile(`packages/${entry.name}/package.json`, "utf8");
+  } catch {
+    continue;
+  }
+
+  const readmePath = `packages/${entry.name}/README.md`;
+  let packageReadme;
+  try {
+    packageReadme = await readFile(readmePath, "utf8");
+  } catch {
+    errors.push(`Library package "${entry.name}" must include packages/${entry.name}/README.md.`);
+    continue;
+  }
+
+  if (!/^#\s+\S/.test(packageReadme)) {
+    errors.push(`${readmePath} must start with a package heading.`);
+  }
+  if (!/```(?:ts|typescript)\s*\r?\n/.test(packageReadme)) {
+    errors.push(`${readmePath} must include a TypeScript usage example.`);
+  }
+  if (!/\]\(docs\/specs\/[^)]+\)/.test(packageReadme)) {
+    errors.push(`${readmePath} must link to a package specification under docs/specs/.`);
+  }
+}
+
 if (!/\]\(docs\/skills\.md\)/.test(readme)) {
   errors.push('README.md must link to the human-readable skills catalog at "docs/skills.md".');
 }
@@ -88,5 +116,5 @@ if (errors.length > 0) {
   console.error(errors.map((error) => `- ${error}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Repository tool placement, README command list, and skill metadata and catalog are valid.");
+  console.log("Library READMEs, repository tool placement, README command list, and skill metadata and catalog are valid.");
 }

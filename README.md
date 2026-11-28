@@ -68,70 +68,22 @@ how changes are planned, checked, and documented. The
 
 ## Use the drawing library
 
-Import drawing types and helpers from `one-more-glow`. Write drawing code
-against `DrawingContext` and use the WebGL2 renderer to display the result
-in a browser. See the [vector display specification](packages/one-more-glow/docs/specs/SPEC.md)
-for the drawing API and its behavior.
-
-### Adjust the display profile
-
-Create the renderer with an existing WebGL2 context. Pass a complete display
-profile to change settings for the next frame. This example reduces the glow
-strength while keeping the other default settings.
-
-```ts
-import { createWebGL2Renderer, DEFAULT_DISPLAY_PROFILE } from "one-more-glow";
-
-const renderer = createWebGL2Renderer(webglContext);
-renderer.setDisplayProfile({ ...DEFAULT_DISPLAY_PROFILE, glowStrength: 0.5 });
-```
-
-The profile controls line width, point radius, glow strength, and glow spread.
-Try the settings in the diagnostics app's **Display profile** study.
-
-### Draw and measure segment text
-
-Pass an existing `DrawingContext` as `drawing`.
-
-```ts
-import { drawText, measureText } from "one-more-glow";
-
-const options = { font: "segment22", height: 24, spacing: "kerned" } as const;
-const metrics = measureText("Player 1", options);
-drawText(drawing, "Player 1", 0, 0, options);
-```
-
-The `x` and `y` arguments give the start of the baseline in logical coordinates.
-`height` sets the height of uppercase letters. Add `metrics.ascent` and
-`metrics.descent` for the full nominal font height. `metrics.width` gives the
-distance from the start of the text to where the next character would start,
-including trailing spaces.
-Use `segment16` for the uppercase design, which converts ASCII lowercase
-letters automatically. Spacing is fixed by default. See the
-[segment text specification](packages/one-more-glow/docs/specs/segment-text.md)
-for character coverage and layout rules.
+Import the public API from `one-more-glow` and draw through `DrawingContext`.
+The package includes a WebGL2 renderer, shape helpers, display settings and
+segment text. Start with the [package guide](packages/one-more-glow/README.md)
+for a first drawing and common tasks. The
+[specification index](packages/one-more-glow/docs/specs/SPEC.md) links to the
+full drawing contracts. Try display settings and text in the diagnostics app's
+**Display profile** and **Segment text** studies.
 
 ## Use the input library
 
-Import `InputDevices` from `@one-more-glow/game-input` to track keyboard and
-gamepad device state. Call `keyDown` and `keyUp` from the app's keyboard event
-handlers. Once per frame, pass the app's gamepad snapshots to `read`:
-
-```ts
-import { InputDevices, type GamepadSnapshot } from "@one-more-glow/game-input";
-
-const devices = new InputDevices();
-const gamepadSnapshots: GamepadSnapshot[] = []; // Supply snapshots from the browser Gamepad API.
-const frame = devices.read(gamepadSnapshots);
-const moveHeld = frame.keyboard.down.some(({ code }) => code === "KeyW");
-const firstButtonPressed = frame.gamepads[0]?.buttonsPressed.has(0) ?? false;
-```
-
-The library reports held keys, fresh key presses, gamepad buttons and axes. Each
-app adapts browser events and gamepad snapshots, then maps the device state to
-its own actions such as movement or firing. See the
-[Game Input specification](packages/game-input/docs/specs/SPEC.md) for the
-public frame contract and input behavior.
+Import `InputDevices` from `@one-more-glow/game-input` to read keyboard and
+gamepad state once per frame. Apps adapt browser input and map device state to
+their own controls. See the [package guide](packages/game-input/README.md) for
+a working example and common tasks, and the
+[specification](packages/game-input/docs/specs/SPEC.md) for the full frame
+contract and input behavior.
 
 ## Publish an app
 
@@ -222,10 +174,12 @@ example `cat pr-description.md | npm run pr:merge` or
 - [`apps/`](apps/) contains the demos and the diagnostics app. Each app owns
   its behavior and imports libraries by package name.
 - [`packages/one-more-glow/`](packages/one-more-glow/) contains the reusable
-  drawing library, its tests, and its specifications. The library build writes
+  drawing library, its [package guide](packages/one-more-glow/README.md),
+  tests, and specifications. The library build writes
   JavaScript and TypeScript declarations to `packages/one-more-glow/dist/`.
 - [`packages/game-input/`](packages/game-input/) contains the reusable keyboard
   and gamepad device-state library, consumed by Diagnostics, Asteroids, Gyruss,
-  and Very Angry Robots. See its [specification](packages/game-input/docs/specs/SPEC.md).
+  and Very Angry Robots. See its [package guide](packages/game-input/README.md)
+  and [specification](packages/game-input/docs/specs/SPEC.md).
 - [Repository architecture](docs/architecture.md) explains which parts of the
   repository own each responsibility and how they depend on one another.
