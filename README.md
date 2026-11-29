@@ -49,6 +49,17 @@ To start a game, run its command from the same folder and open the URL it prints
 Start by describing what you want to improve and how you will know it worked.
 Then choose the path that fits: ask for help, or make the change yourself.
 
+> [!NOTE]
+> **Engineering for the unfamiliar contributor**
+>
+> This repository is designed to support contributors who have little or no prior knowledge of its history, whether they are interns, early-career developers, experienced developers joining the project, or coding agents.
+>
+> We aim to make intent discoverable, correct engineering practices straightforward, and violations of established constraints difficult.
+>
+> Rather than relying on accumulated tacit knowledge, we preserve intent through durable specifications, explicit architectural boundaries, repeatable procedures and mechanical enforcement.
+>
+> These are good software engineering practices, not merely accommodations for AI.
+
 ### Ask for a change
 
 Start a Codex chat or [open a GitHub issue](https://github.com/badlydrawnrod/one-more-glow/issues/new).

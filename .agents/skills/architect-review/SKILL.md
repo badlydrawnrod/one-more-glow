@@ -56,6 +56,10 @@ Examine the scope for:
   leak across architectural boundaries.
 - **Consistency:** Code follows established
   architectural patterns where applicable.
+- **Discoverability:** Contributors unfamiliar with the
+  repository can discover the architectural intent,
+  constraints, and rationale relevant to their work
+  without relying on tacit knowledge.
 
 ## Review discipline
 
@@ -110,6 +114,20 @@ For each finding:
 - Constraint: the established architectural requirement and its reference.
 - Gap: why existing mechanisms do not enforce it.
 - Recommendation: the simplest reliable check.
+
+### Discoverability gaps
+
+Identify material dependencies on tacit architectural
+knowledge.
+
+For each finding:
+- Knowledge: what a contributor needs to know.
+- Gap: why the knowledge is not readily discoverable.
+- Consequence: what could go wrong without it.
+- Recommendation: the simplest way to close the gap.
+
+Prefer clearer structures, interfaces, and mechanical
+enforcement over additional documentation where practical.
 
 ### Unresolved decisions
 

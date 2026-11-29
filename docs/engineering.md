@@ -2,13 +2,23 @@
 
 ## Philosophy
 
-Prefer predictable software that a developer can understand without knowing its history. Favor explicit contracts and maintainability over novelty.
+Following Dave Farley’s *Modern Software Engineering*, optimise for learning and for managing complexity.
+
+Work in small, observable steps. Use fast feedback, experiments and evidence to discover what works, and update decisions as understanding improves.
+
+Following John Ousterhout’s *A Philosophy of Software Design*, treat complexity as a central design concern. Aim for software that is easy to understand and change, and for modules that provide useful capabilities behind clear, simple interfaces.
+
+Keep the engineering practices understandable too. Add guidance or automation when it helps, and simplify or remove it when its cost exceeds its value.
+
+Minimise dependence on tacit knowledge. Contributors should not need to know the history of the repository to make changes consistent with its intent, architecture and engineering standards. Make relevant knowledge discoverable and correct practices straightforward. Prefer mechanical enforcement over written guidance where practical. Make it easy for contributors to find the relevant context, make a change and check the result.
+
+Reduce what contributors need to know, not merely what they need to remember.
 
 ## Design
 
 - Prefer simple values, explicit state ownership and visible dependencies.
 - Use stable contracts and straightforward control flow; avoid speculative generalisation and elaborate type-level programming.
-- Use TypeScript to express meaningful constraints. Avoid assertions that bypass useful checking.
+- Write clear, idiomatic TypeScript that expresses meaningful constraints and catches mistakes. Prefer straightforward types and inference; avoid assertions that bypass useful checking and type-level complexity that makes code harder to understand. Apply language idioms with judgement: preserve cohesive modules, clear responsibilities and deliberate boundaries. See Dan Vanderkam’s *Effective TypeScript* and the [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro) for further guidance.
 - Handle errors at clear boundaries and optimise based on evidence.
 
 ## Public APIs
@@ -17,7 +27,11 @@ Keep public APIs small and deliberate. Do not expose implementation-specific typ
 
 ## Modules and dependencies
 
-Give each module a clear responsibility. Depend on stable abstractions; avoid circular dependencies and imports of internals across component boundaries. Introduce components for meaningful boundaries, not just shorter files.
+Give each module a clear responsibility and a simple, deliberate interface. Following John Ousterhout’s *A Philosophy of Software Design*, aim for modules that provide substantial useful functionality while hiding implementation decisions and complexity that callers do not need to manage.
+
+Design boundaries around responsibilities and knowledge, not just file size. Avoid splitting a cohesive operation across modules when doing so exposes more details or makes the behavior harder to follow. A small interface is valuable when it makes the module easier to use; do not minimise the number of methods at the expense of clarity.
+
+Depend on stable abstractions, avoid circular dependencies and do not import implementation details across component boundaries. Introduce a component when it creates a meaningful boundary, and assess whether its interface and dependencies reduce complexity for the system as a whole.
 
 ## Testing
 
