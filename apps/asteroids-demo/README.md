@@ -38,3 +38,6 @@ Asteroids-specific values.
 Run the app simulation tests with `npm run test --workspace=asteroids-demo`.
 Check the app types with `npm run check:asteroids` and build it with
 `npm run build:asteroids` from the repository root.
+
+See the [gameplay specification](docs/specs/SPEC.md) for the accepted game
+behavior and verification details.

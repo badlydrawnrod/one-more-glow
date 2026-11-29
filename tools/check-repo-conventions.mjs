@@ -2,8 +2,71 @@ import { readFile, readdir } from "node:fs/promises";
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 const readme = await readFile("README.md", "utf8");
+const architecture = await readFile("docs/architecture.md", "utf8");
 const skillsIndex = await readFile("docs/skills.md", "utf8");
 const errors = [];
+
+const workspaces = [];
+for (const kind of ["apps", "packages"]) {
+  for (const entry of await readdir(kind, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const manifestPath = `${kind}/${entry.name}/package.json`;
+    let manifest;
+    try {
+      manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    } catch {
+      continue;
+    }
+    workspaces.push({ kind, directory: entry.name, name: manifest.name });
+    if (!architecture.includes(`${entry.name}/`)) {
+      errors.push(`docs/architecture.md must describe workspace "${kind}/${entry.name}/".`);
+    }
+
+    const readmePath = `${kind}/${entry.name}/README.md`;
+    let workspaceReadme;
+    try {
+      workspaceReadme = await readFile(readmePath, "utf8");
+    } catch {
+      errors.push(`${kind === "apps" ? "App" : "Library"} "${entry.name}" must include ${readmePath}.`);
+      continue;
+    }
+
+    if (!/^#\s+\S/.test(workspaceReadme)) {
+      errors.push(`${readmePath} must start with a heading.`);
+    }
+    if (!/\]\(docs\/specs\/[^)]+\)/.test(workspaceReadme)) {
+      errors.push(`${readmePath} must link to a specification under docs/specs/.`);
+    }
+    if (kind === "packages" && !/```(?:ts|typescript)\s*\r?\n/.test(workspaceReadme)) {
+      errors.push(`${readmePath} must include a TypeScript usage example.`);
+    }
+    if (!readme.includes(`(${readmePath})`)) {
+      errors.push(`Root README.md must link to ${readmePath}.`);
+    }
+
+    const specPath = `${kind}/${entry.name}/docs/specs/SPEC.md`;
+    try {
+      await readFile(specPath, "utf8");
+    } catch {
+      errors.push(`${kind === "apps" ? "App" : "Library"} "${entry.name}" must include ${specPath}.`);
+    }
+  }
+}
+
+for (const workspace of workspaces) {
+  const rootCommands = [
+    "check",
+    workspace.kind === "packages" ? "build:libraries" : "build",
+    "test",
+  ];
+  for (const rootCommand of rootCommands) {
+    const command = packageJson.scripts[rootCommand] ?? "";
+    const escapedName = workspace.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (!new RegExp(`--workspace(?:=|\\s+)${escapedName}(?:\\s|$)`).test(command)) {
+      errors.push(`Root "${rootCommand}" command must include workspace "${workspace.name}".`);
+    }
+  }
+}
 
 if (!/\]\(docs\/skills\.md\)/.test(readme)) {
   errors.push('README.md must link to the human-readable skills catalog at "docs/skills.md".');
@@ -88,5 +151,5 @@ if (errors.length > 0) {
   console.error(errors.map((error) => `- ${error}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Repository tool placement, README command list, and skill metadata and catalog are valid.");
+  console.log("Workspace READMEs, specs, architecture references, root links and commands, repository tool placement, and skill metadata and catalog are valid.");
 }

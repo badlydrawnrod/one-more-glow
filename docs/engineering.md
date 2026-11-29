@@ -35,7 +35,7 @@ An abstraction or dependency must justify its maintenance cost. Do not add frame
 | **Plan** | How will we achieve the objective, check the result, and resume the work? | In a temporary [active plan](../plans/README.md) when sequencing or handoff warrants one. |
 | **Specification** | What behavior should a user, caller, or maintainer be able to rely on? | In the owning app's or package's `docs/specs/`, or in root `docs/specs/` for shared behavior. Use `SPEC.md` as the entry point. |
 | **Architecture** | What owns each responsibility, where are the boundaries, and why do they matter? | In [repository architecture](architecture.md) for shared structure and in the owning app or package for local boundaries. |
-| **README** | What does the project contain, how can someone run or use it, and what is published? | In the root [README](../README.md), with detailed behavior and API contracts kept in the owning specs. |
+| **README** | What does the project contain, how can someone run or use it, and what is published? | The root [README](../README.md) introduces the repository and its apps, libraries, commands, and publications. Every reusable library under `packages/` has its own README with a short usage guide; apps have their own README with run and user instructions. Keep detailed behavior and API contracts in the owning specs. |
 
 When a change affects the project's overview, review the root README. This
 includes adding, removing or renaming an app or package; changing workspace
@@ -43,15 +43,37 @@ commands or published apps; and introducing or changing a reusable library's
 user-facing purpose or usage. Update affected sections and remove stale
 references so the README reflects the current workspace.
 
+When adding a workspace, start with the matching scaffold:
+`npm run create:app -- <name>` or `npm run create:library -- <name>`. It creates
+the workspace starter, README, and proposed `docs/specs/SPEC.md`. Complete the
+README and spec, then follow the scaffold's printed steps to add the workspace
+to root commands, the root README, and architecture. Apps are not published by
+default; update the Pages publication list only when publication is intended.
+
+For an app README, explain how to run it and how to try its first useful task.
+For a library README, use [Diátaxis](https://diataxis.fr/) to separate a
+first-use example, task guidance, API facts and explanation where each helps;
+a README does not need all four kinds of content. For both, use the
+[ISO 24495-1 plain-language principles](https://www.iso.org/standard/78907.html)
+to help readers find, understand and use the information: choose clear,
+task-focused headings, familiar words, short paragraphs and examples with
+their prerequisites and purpose nearby. Link to specs for complete behavior
+and API contracts instead of repeating them. The command
+`npm run check:repo-conventions` checks that each workspace has a README and
+specification, that each README links to its spec and from the root README, and
+that root check/build/test commands include the workspace. It also checks for
+a TypeScript usage example in library READMEs. Review organization and clarity
+with the intended reader; structural checks cannot establish those qualities.
+
 ### Objectives and verification
 
 Start with the agreed objective and identify what would show that it has been
 achieved. Use observable success criteria where people could reasonably
 interpret the objective in different ways. Account for any relevant behavior
 that users or callers already rely on. An agreed objective is enough to start
-implementation when no spec covers it. If the resulting behavior merits a
-spec, record it as proposed unless the developer has explicitly accepted it;
-follow the [specification rules](#specifications).
+work on the relevant spec when no spec covers it. Record new behavior as
+proposed unless the developer has explicitly accepted it; follow the
+[specification rules](#specifications).
 
 Choose checks that exercise the intended outcome. Use automated checks for
 repeatable contracts and regressions. Use a manual walkthrough when judging
@@ -97,9 +119,41 @@ document still need assessment.
 
 ### Specifications
 
-Keep a spec for behavior worth preserving across changes. Describe the intent,
-observable rules, and rationale a future maintainer needs. Specify particular
-controls, values, or mechanisms when they are part of an agreed contract.
+#### When to write or update a spec
+
+Before implementing new behavior or a changed contract, create or update its
+spec as the durable record of what users, callers, or maintainers can rely on.
+A plan can help develop the behavior and spec. For example, document a game's
+rules and controls, a library's public API behavior, or an app's
+publication and offline behavior. Include edge cases when callers or users
+depend on them. A spec can also capture a proposal that needs a decision
+before implementation; label it **Proposed**.
+
+First look for an existing spec in the owning app's or package's `docs/specs/`
+and, for shared behavior, the [cross-app index](specs/SPEC.md). For repository
+tooling or guidance, consult the relevant root documentation. Update the
+relevant capability when it already covers the behavior. Add a capability or
+separate spec, linked from the owning `SPEC.md`, when the behavior needs its
+own space. Put shared
+behavior in root `docs/specs/`. A new workspace starts with a proposed spec
+from its scaffold.
+
+A spec is usually unnecessary for a refactor that preserves behavior, a typo
+fix, a one-off investigation, or an internal implementation detail that is
+not a contract. Use tests for repeatable checks, a plan for temporary steps,
+and architecture guidance for lasting ownership and dependency decisions.
+If a bug fix restores a behavior already specified, update the spec only if
+its contract needs clarification; if the intended behavior is not recorded
+and needs to be preserved, document it in the appropriate spec.
+
+Start from the agreed objective, and develop the spec before implementing new
+behavior or a changed contract. Update it as lasting behavior and decisions
+become clearer during the work.
+Describe intent, observable rules, and rationale a future maintainer needs.
+Specify controls, values, or mechanisms when they are part of an agreed
+contract.
+
+#### Acceptance and status
 
 Consult any relevant spec when changing behavior. Only the developer can accept
 a specification or a change to accepted requirements. An agent may record
@@ -109,6 +163,14 @@ approval already given without asking again. Discussion, an agent's review,
 implementation instructions, passing checks or a merge do not by themselves
 establish acceptance. If acceptance is unclear, keep the affected behavior
 **Proposed** and ask the developer when the decision is needed.
+
+An explicit request to implement behavior authorizes that work, but does not
+by itself accept the behavior as a lasting requirement. A proposal in a spec
+is not, by itself, an instruction to implement it. An explicit request can
+authorize work on a proposed or deferred capability; retain its status unless
+the developer separately accepts the requirements. If the request conflicts
+with an accepted requirement or leaves the intended change unclear, resolve
+that conflict before changing the contract.
 
 Capture newly agreed, lasting behavior in the relevant spec, including decisions
 learned through implementation and subsequently approved by the developer.
