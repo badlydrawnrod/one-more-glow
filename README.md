@@ -1,8 +1,8 @@
 # One More Glow
 
-One More Glow is a TypeScript workspace for retro-style browser games and
-vector graphics. It contains a reusable drawing library, a shared keyboard and
-gamepad input library, a rendering workbench, and three games.
+One More Glow is a TypeScript repository using npm workspaces to manage its
+apps and reusable libraries. It contains a drawing library, a shared keyboard
+and gamepad input library, a rendering workbench, and three games.
 
 [Try an app online](#try-an-app-online) ·
 [Run an app locally](#run-an-app-locally) ·
@@ -28,8 +28,8 @@ npm install
 npm run dev
 ```
 
-Run `npm install` again after adding a workspace package or changing its
-dependencies so npm links the package into the workspace.
+Run `npm install` again after adding an app or library, or changing its
+dependencies, so npm updates the workspace links and lockfile.
 
 Open the local URL printed in the terminal. The diagnostics app opens on
 **Canvas & Environment**. To see the Test Card, open **Renderer & Performance**
@@ -118,7 +118,7 @@ The Pages workflow uses the repository path as `PAGES_BASE`, for example
 repository Actions variable `PAGES_BASE` to `/`. Each app's Vite base combines
 this path with its `APP_ROUTE`.
 
-## Workspace commands
+## Repository commands
 
 Run these commands from the repository root.
 
@@ -126,6 +126,8 @@ Run these commands from the repository root.
 
 | Command | Purpose |
 | --- | --- |
+| `npm run create:app -- <name>` | Create a starter app registered as an npm workspace. |
+| `npm run create:library -- <name>` | Create a starter library registered as an npm workspace. |
 | `npm run dev` | Build both libraries and start diagnostics. |
 | `npm run dev:asteroids` | Build both libraries and start Asteroids. |
 | `npm run dev:gyruss` | Build both libraries and start Gyruss. |
@@ -140,7 +142,7 @@ Run these commands from the repository root.
 | Command | Purpose |
 | --- | --- |
 | `npm run check` | Check repository conventions and app dependencies, build both libraries, type-check all apps, and run all behavioral tests. |
-| `npm run check:repo-conventions` | Check the README command list, skill front matter and catalog, and placement of check scripts in `tools/`. |
+| `npm run check:repo-conventions` | Check app and library READMEs, specs, root links and command coverage, plus skill metadata and repository tool placement. |
 | `npm run check:boundaries` | Check that apps import libraries through their public entry points and avoid dependencies on other apps. |
 | `npm run verification:tree` | Print the Git tree ID for local [verification evidence](docs/engineering.md#verification-evidence), including uncommitted source. |
 | `npm run check:asteroids` | Build both libraries and type-check Asteroids. |
@@ -168,6 +170,14 @@ example `cat pr-description.md | npm run pr:merge` or
 | `npm run build:gyruss` | Build both libraries and the production Gyruss app. |
 | `npm run build:robots` | Build both libraries and production Very Angry Robots app. |
 | `npm run build:pages` | Build the apps selected for GitHub Pages and assemble the site in `.pages-output/`. |
+
+### Create an app or library
+
+Use the matching scaffold to create an app or library with its README and
+specification starter. Each is an npm workspace under `apps/` or `packages/`.
+Follow the printed integration steps and complete the README and proposed
+specification. The scaffold does not choose app behavior, update architecture,
+or publish an app.
 
 ## Repository layout
 
