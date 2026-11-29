@@ -171,13 +171,36 @@ example `cat pr-description.md | npm run pr:merge` or
 | `npm run build:robots` | Build both libraries and production Very Angry Robots app. |
 | `npm run build:pages` | Build the apps selected for GitHub Pages and assemble the site in `.pages-output/`. |
 
-### Create an app or library
+### Add an app or library
 
-Use the matching scaffold to create an app or library with its README and
-specification starter. Each is an npm workspace under `apps/` or `packages/`.
-Follow the printed integration steps and complete the README and proposed
-specification. The scaffold does not choose app behavior, update architecture,
-or publish an app.
+Choose a lowercase, hyphenated name. From the repository root, run one of:
+
+```sh
+npm run create:app -- my-game
+npm run create:library -- text-tools
+```
+
+The app is created under `apps/`; the library is created under `packages/` with
+an `@one-more-glow/` package name. Both starters include a manifest, source
+files, README and proposed specification. Explain how to run and try the app,
+or give the library a working TypeScript example and task guidance. Complete
+the spec, and keep unaccepted behavior marked Proposed. Follow the
+[documentation guidance](docs/engineering.md#work-and-documentation).
+
+Then finish the workspace integration:
+
+- Add the app to the root `check`, `build` and `test` commands. Add convenient
+  run, check, build and preview commands as needed, and list them in this
+  README.
+- Add the library to the root `check`, `build:libraries` and `test` commands.
+- Link its README from this README and describe its responsibility in
+  [repository architecture](docs/architecture.md).
+- Run `npm install` to update the workspace lockfile. If you intend to publish
+  an app, follow the [publication requirements](docs/specs/github-pages-pwa.md);
+  adding an app does not publish it automatically.
+
+Run `npm run check` and `npm run build` to check the root workflows, tests and
+production builds.
 
 ## Repository layout
 
