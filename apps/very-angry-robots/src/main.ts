@@ -69,6 +69,7 @@ let touchInitialsCharArmed = true;
 let inputActive = !document.hidden && document.hasFocus();
 let initialsSubmittedBetweenFrames = false;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const primaryTouchInput = window.matchMedia("(hover: none) and (pointer: coarse)");
 let screenFlow = createScreenFlow();
 let touchStickLabelsForInitials: boolean | null = null;
 let highScores = loadHighScores(() => window.localStorage);
@@ -605,7 +606,8 @@ function draw(time: number, wallClockTime: number): void {
   drawText(drawing, lives, 70, 350, hudOptions);
   const robotCount = `ROBOTS ${gameView.robots.length}`;
   drawText(drawing, robotCount, 440 - measureText(robotCount, hudOptions).width, 350, hudOptions);
-  drawText(drawing, "TAP TOP RIGHT TO PAUSE", 265, 316, { ...textOptions, height: 12 });
+  drawText(drawing, primaryTouchInput.matches ? "TAP TOP RIGHT TO PAUSE" : "P / START TO PAUSE",
+    265, 316, { ...textOptions, height: 12 });
 
   const transition = gameView.transition;
   if (transition) {
@@ -635,7 +637,9 @@ function draw(time: number, wallClockTime: number): void {
     drawing.moveTo(-480, 175); drawing.lineTo(480, 175);
     drawing.moveTo(-480, -175); drawing.lineTo(480, -175);
     label("PAUSED", 84, amber);
-    label("TAP HERE OR PRESS P / START TO RESUME", 24, white);
+    label(primaryTouchInput.matches
+      ? "TAP HERE OR PRESS P / START TO RESUME"
+      : "PRESS P / START TO RESUME", 24, white);
     label("S / BACK OR SELECT: SETTINGS", -36, blue);
   }
   drawing.endFrame();

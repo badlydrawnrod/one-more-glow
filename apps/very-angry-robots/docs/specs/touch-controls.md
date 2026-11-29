@@ -35,7 +35,10 @@ actions as the existing input methods; it does not change game simulation rules.
 - Provide touch actions to start a run from Main Menu or Top Scores, switch
   between those attract screens, and pause or resume play. Show clear actions
   for these on-screen prompts; in particular, provide a pause action during
-  play and a resume action while paused.
+  play and a resume action while paused. Show touch wording for pause and
+  resume on the primary touch-input layout; other layouts show the P / START
+  keyboard and gamepad shortcut. On hybrid devices, follow the browser's choice
+  of primary pointing device: `(hover: none) and (pointer: coarse)`.
 - Make initials entry possible by touch, including character selection,
   correction, and submission. On the initials screen, use the left stick's
   horizontal flick to move the selected slot and the right stick's vertical

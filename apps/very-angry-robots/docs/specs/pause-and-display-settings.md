@@ -15,7 +15,9 @@ The shared display profile and its valid values are defined by the
 
 - During a run, let the player pause and resume with P on the keyboard or
   Gamepad Start. Ignore keyboard auto-repeat; treat Start as a discrete press.
-  Show the pause and resume controls on the applicable screens.
+  Show the pause and resume controls on the applicable screens. Use touch
+  wording for their tap targets when the primary pointer is coarse and cannot
+  hover; otherwise show the P / START shortcut.
 - Read pause and settings press edges in the same per-frame input snapshot as
   movement, aiming and other controls. Each edge is true for one read only;
   keyboard repeats and a continuously held gamepad button do not retrigger it.
