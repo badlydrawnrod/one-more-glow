@@ -27,6 +27,11 @@ display specification.
 
 ### Segment text
 
+**Status:** The study's availability is accepted in the
+[workbench specification](diagnostics-workbench.md#renderer--performance).
+The details below describe the current implementation; their acceptance as
+requirements has not been established.
+
 **Glyphs** compares matching text at the same size in the 16-segment design
 and the 22-segment printable chart, including the complete ASCII 20–7F chart
 and score examples. **Spacing** compares fixed and kerned advances at small

@@ -71,9 +71,9 @@ Start with the agreed objective and identify what would show that it has been
 achieved. Use observable success criteria where people could reasonably
 interpret the objective in different ways. Account for any relevant behavior
 that users or callers already rely on. An agreed objective is enough to start
-implementation when no spec covers it. If the resulting behavior merits a
-spec, record it as proposed unless the developer has explicitly accepted it;
-follow the [specification rules](#specifications).
+work on the relevant spec when no spec covers it. Record new behavior as
+proposed unless the developer has explicitly accepted it; follow the
+[specification rules](#specifications).
 
 Choose checks that exercise the intended outcome. Use automated checks for
 repeatable contracts and regressions. Use a manual walkthrough when judging
@@ -119,9 +119,41 @@ document still need assessment.
 
 ### Specifications
 
-Keep a spec for behavior worth preserving across changes. Describe the intent,
-observable rules, and rationale a future maintainer needs. Specify particular
-controls, values, or mechanisms when they are part of an agreed contract.
+#### When to write or update a spec
+
+Before implementing new behavior or a changed contract, create or update its
+spec as the durable record of what users, callers, or maintainers can rely on.
+A plan can help develop the behavior and spec. For example, document a game's
+rules and controls, a library's public API behavior, or an app's
+publication and offline behavior. Include edge cases when callers or users
+depend on them. A spec can also capture a proposal that needs a decision
+before implementation; label it **Proposed**.
+
+First look for an existing spec in the owning app's or package's `docs/specs/`
+and, for shared behavior, the [cross-app index](specs/SPEC.md). For repository
+tooling or guidance, consult the relevant root documentation. Update the
+relevant capability when it already covers the behavior. Add a capability or
+separate spec, linked from the owning `SPEC.md`, when the behavior needs its
+own space. Put shared
+behavior in root `docs/specs/`. A new workspace starts with a proposed spec
+from its scaffold.
+
+A spec is usually unnecessary for a refactor that preserves behavior, a typo
+fix, a one-off investigation, or an internal implementation detail that is
+not a contract. Use tests for repeatable checks, a plan for temporary steps,
+and architecture guidance for lasting ownership and dependency decisions.
+If a bug fix restores a behavior already specified, update the spec only if
+its contract needs clarification; if the intended behavior is not recorded
+and needs to be preserved, document it in the appropriate spec.
+
+Start from the agreed objective, and develop the spec before implementing new
+behavior or a changed contract. Update it as lasting behavior and decisions
+become clearer during the work.
+Describe intent, observable rules, and rationale a future maintainer needs.
+Specify controls, values, or mechanisms when they are part of an agreed
+contract.
+
+#### Acceptance and status
 
 Consult any relevant spec when changing behavior. Only the developer can accept
 a specification or a change to accepted requirements. An agent may record
@@ -131,6 +163,14 @@ approval already given without asking again. Discussion, an agent's review,
 implementation instructions, passing checks or a merge do not by themselves
 establish acceptance. If acceptance is unclear, keep the affected behavior
 **Proposed** and ask the developer when the decision is needed.
+
+An explicit request to implement behavior authorizes that work, but does not
+by itself accept the behavior as a lasting requirement. A proposal in a spec
+is not, by itself, an instruction to implement it. An explicit request can
+authorize work on a proposed or deferred capability; retain its status unless
+the developer separately accepts the requirements. If the request conflicts
+with an accepted requirement or leaves the intended change unclear, resolve
+that conflict before changing the contract.
 
 Capture newly agreed, lasting behavior in the relevant spec, including decisions
 learned through implementation and subsequently approved by the developer.

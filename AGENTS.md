@@ -3,11 +3,16 @@
 Start with the requested outcome and what would show it has been achieved.
 Use the guidance relevant to the task:
 
-- **Implement a change:** Consult the owning app or package's `docs/specs/SPEC.md`
-  and relevant capabilities. For shared behavior, also consult the
-  [root spec index](docs/specs/SPEC.md). Follow the applicable
+- **Implement a change:** Identify the relevant owner and consult its specs and
+  other applicable contracts. For shared behavior, check the
+  [root spec index](docs/specs/SPEC.md); for repository tooling or guidance,
+  consult the relevant root documentation. For new behavior or a changed
+  contract, write or update the spec before implementation. Start with the
+  spec, or use a plan to develop it when more practical. If an existing spec
+  already covers the intended behavior, consult it without changing it
+  unnecessarily. Follow the applicable
   [engineering conventions](docs/engineering.md) and use the
-  [workspace commands](README.md#workspace-commands).
+  [repository commands](README.md#repository-commands).
 - **Discuss or change a spec:** Read the relevant spec and the
   [specification rules](docs/engineering.md#specifications). Only the developer
   can accept requirements. Do not treat proposed or deferred capabilities as

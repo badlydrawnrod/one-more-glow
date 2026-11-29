@@ -6,7 +6,7 @@ and gamepad input library, a rendering workbench, and three games.
 
 [Try an app online](#try-an-app-online) ·
 [Run an app locally](#run-an-app-locally) ·
-[Ask for a change](#ask-for-a-change) ·
+[Making changes](#making-changes) ·
 [Use the drawing library](#use-the-drawing-library) ·
 [Use the input library](#use-the-input-library)
 
@@ -44,11 +44,16 @@ To start a game, run its command from the same folder and open the URL it prints
 | [Gyruss](apps/gyruss-demo/README.md) | `npm run dev:gyruss` |
 | [Very Angry Robots](apps/very-angry-robots/README.md) | `npm run dev:robots` |
 
-## Ask for a change
+## Making changes
+
+Start by describing what you want to improve and how you will know it worked.
+Then choose the path that fits: ask for help, or make the change yourself.
+
+### Ask for a change
 
 Start a Codex chat or [open a GitHub issue](https://github.com/badlydrawnrod/one-more-glow/issues/new).
 Describe in your own words what you’re trying to do and what you’d see or be
-able to do if it worked.
+able to do if it worked. For example:
 
 > When part of the diagnostics test card disappears, I want to know whether
 > scrolling will reveal it or whether the test area is clipping it. I’d like
@@ -65,6 +70,25 @@ able to do if it worked.
 See [work and documentation](docs/engineering.md#work-and-documentation) for
 how changes are planned, checked, and documented. The
 [skills catalog](docs/skills.md) lists focused reviews and automated safeguards.
+
+### Make a change
+
+If you are implementing the change yourself:
+
+1. Find the relevant app or library in [Repository layout](#repository-layout)
+   or the app and library links above; its README links to its specification.
+   Check the [cross-app specifications](docs/specs/SPEC.md) for shared behavior.
+2. For new behavior, write or update the spec before implementing it. The spec
+   is the lasting record of the behavior; a plan can help develop it. Check for
+   overlapping active work and whether a plan is useful in the
+   [plan guide](plans/README.md). See [when to write or update a spec](docs/engineering.md#when-to-write-or-update-a-spec)
+   and the [acceptance rules](docs/engineering.md#acceptance-and-status).
+3. Follow the applicable [engineering guidance](docs/engineering.md) and
+   consult the [architecture](docs/architecture.md) when changing boundaries
+   or dependencies. Make the change, choose checks that demonstrate the outcome, and record
+   their results as described in [verification evidence](docs/engineering.md#verification-evidence).
+   Find commands in [Repository commands](#repository-commands). Update the
+   affected documentation and specs according to [work and documentation](docs/engineering.md#work-and-documentation).
 
 ## Use the drawing library
 
