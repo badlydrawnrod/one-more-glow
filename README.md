@@ -176,14 +176,14 @@ Run these commands from the repository root.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run check` | Check repository conventions and app dependencies, build both libraries, type-check all apps, and run all behavioral tests. |
+| `npm run check` | Check repository conventions and workspace boundaries, build both libraries, type-check all apps, and run all behavioral tests. |
 | `npm run check:repo-conventions` | Check app and library READMEs, specs, root links and command coverage, plus skill metadata and repository tool placement. |
-| `npm run check:boundaries` | Check that apps import libraries through their public entry points and avoid dependencies on other apps. |
+| `npm run check:boundaries` | Check that apps use library exports and that apps and libraries follow workspace dependency boundaries. |
 | `npm run verification:tree` | Print the Git tree ID for local [verification evidence](docs/engineering.md#verification-evidence), including uncommitted source. |
 | `npm run check:asteroids` | Build both libraries and type-check Asteroids. |
 | `npm run check:gyruss` | Build both libraries and type-check Gyruss. |
 | `npm run check:robots` | Build both libraries and type-check Very Angry Robots. |
-| `npm test` | Run behavioral tests for both libraries and apps that have test suites. |
+| `npm test` | Run workspace boundary regression tests and behavioral tests for libraries and apps. |
 | `npm run test --workspace=@one-more-glow/game-input` | Run the device-state contract tests. |
 | `npm run test --workspace=diagnostics` | Run the diagnostics sizing and frame-timing tests. |
 | `npm run test --workspace=asteroids-demo` | Run the Asteroids simulation and input tests. |
